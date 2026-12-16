@@ -1,0 +1,102 @@
+#--------------------------------------------------------------------
+# Example Environment Configuration file
+#
+# This file can be used as a starting point for your own
+# custom .env files, and contains most of the possible settings
+# available in a default install.
+#
+# By default, all of the settings are commented out. If you want
+# to override the setting, you must un-comment it by removing the '#'
+# at the beginning of the line.
+#--------------------------------------------------------------------
+
+#--------------------------------------------------------------------
+# ENVIRONMENT
+#--------------------------------------------------------------------
+
+# CI_ENVIRONMENT = production
+
+#--------------------------------------------------------------------
+# APP
+#--------------------------------------------------------------------
+
+# app.baseURL = ''
+# If you have trouble with `.`, you could also use `_`.
+# app_baseURL = ''
+# app.forceGlobalSecureRequests = false
+# app.CSPEnabled = false
+
+#--------------------------------------------------------------------
+# DATABASE
+#--------------------------------------------------------------------
+
+# database.default.hostname = localhost
+# database.default.database = ci4
+# database.default.username = root
+# database.default.password = root
+# database.default.DBDriver = MySQLi
+# database.default.DBPrefix =
+# database.default.port = 3306
+
+# If you use MySQLi as tests, first update the values of Config\Database::$tests.
+# database.tests.hostname = localhost
+# database.tests.database = ci4_test
+# database.tests.username = root
+# database.tests.password = root
+# database.tests.DBDriver = MySQLi
+# database.tests.DBPrefix =
+# database.tests.charset = utf8mb4
+# database.tests.DBCollat = utf8mb4_general_ci
+# database.tests.port = 3306
+
+#--------------------------------------------------------------------
+# ENCRYPTION
+#--------------------------------------------------------------------
+
+# encryption.key =
+
+#--------------------------------------------------------------------
+# SESSION
+#--------------------------------------------------------------------
+
+# session.driver = 'CodeIgniter\Session\Handlers\FileHandler'
+# session.savePath = null
+
+#--------------------------------------------------------------------
+# LOGGER
+#--------------------------------------------------------------------
+
+# logger.threshold = 4
+
+#--------------------------------------------------------------------
+# AUTHENTICATION AND EMAIL OTP (OPTIONAL)
+#--------------------------------------------------------------------
+
+# Google OAuth web client ID. Configure the exact frontend origin as an
+# authorized JavaScript origin in Google Cloud Console.
+# GOOGLE_CLIENT_ID = ''
+
+# Generate a long random value, for example with password_hash(random_bytes(32), PASSWORD_DEFAULT).
+# Keep this secret and stable so issued email OTP challenges remain verifiable.
+# OTP_HMAC_KEY = ''
+
+# Server-side SMTP is required for email OTP and is independent of EmailJS.
+# MAIL_FROM_EMAIL = ''
+# MAIL_FROM_NAME = 'EventIntel'
+# SMTP_HOST = ''
+# SMTP_PORT = 587
+# SMTP_USER = ''
+# SMTP_PASS = ''
+# SMTP_CRYPTO = 'tls'
+
+#--------------------------------------------------------------------
+# SECURITY & CORS
+#--------------------------------------------------------------------
+# Comma-separated list of allowed frontend origins (no trailing slash).
+# CORS_ALLOWED_ORIGINS = 'http://localhost,http://127.0.0.1'
+
+#--------------------------------------------------------------------
+# FIREBASE REALTIME DATABASE (OPTIONAL BACKEND SYNC)
+#--------------------------------------------------------------------
+# FIREBASE_DATABASE_URL = ''
+# FIREBASE_AUTH_TOKEN = ''

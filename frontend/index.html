@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="eventintel-api" content="http://127.0.0.1:8080/api">
+  <title>EventIntel | Corporate Event ROI &amp; Delegate Engagement</title>
+  <meta name="description" content="EventIntel corporate event workspaces, QR attendance, engagement and sponsor ROI platform.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%236366f1'/><stop offset='1' stop-color='%238b5cf6'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><text x='32' y='42' text-anchor='middle' font-family='Inter,Arial' font-size='26' font-weight='bold' fill='white'>EI</text></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/app.css?v=20261127-saas-v4" rel="stylesheet">
+</head>
+<body>
+<div id="loginScreen">
+  <div class="auth-layout">
+    <section class="auth-intro">
+      <div class="brand-row">
+        <div class="brand-mark">EI</div>
+        <span class="brand-pill">Enterprise SaaS</span>
+      </div>
+      <div>
+        <h1>EventIntel</h1>
+        <p>Corporate Event ROI &amp; Delegate Engagement Platform. Real-time attendance intelligence, live audience interaction, and sponsor pipeline attribution.</p>
+      </div>
+      <div class="auth-feature-grid">
+        <div><strong>Event Workspaces</strong><span>Role-based access for organizers, sponsors, speakers &amp; delegates</span></div>
+        <div><strong>Live Engagement</strong><span>QR check-in, attendance heatmaps, live polls &amp; networking</span></div>
+        <div><strong>Sponsor Intelligence</strong><span>Booth lead capture, pipeline valuation &amp; ROI reports</span></div>
+        <div><strong>Delegate Experience</strong><span>Self-registration, digital QR pass &amp; session schedule</span></div>
+      </div>
+    </section>
+    <section class="login-box">
+      <div class="auth-tabs" role="tablist" aria-label="Authentication">
+        <button type="button" id="loginTab" class="active" data-auth="login" role="tab" aria-selected="true" aria-controls="loginPanel">Sign in</button>
+        <button type="button" id="otpTab" data-auth="otp" role="tab" aria-selected="false" aria-controls="otpPanel">Email code</button>
+        <button type="button" id="registerTab" data-auth="register" role="tab" aria-selected="false" aria-controls="registerPanel">Register</button>
+      </div>
+      <div id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
+        <h2 class="auth-heading">Welcome back</h2>
+        <p class="auth-copy">Sign in to access your event workspace and live analytics.</p>
+        <form id="loginForm">
+          <div class="form-row"><label class="lbl" for="lEmail">Email address</label><input class="inp" id="lEmail" type="email" autocomplete="email" placeholder="name@company.com" required></div>
+          <div class="form-row"><label class="lbl" for="lPass">Password</label><input class="inp" id="lPass" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+          <div id="loginErr" class="form-message" role="alert"></div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit">Sign in</button>
+        </form>
+        <div class="auth-divider"><span>or continue with</span></div>
+        <div id="googleEventWrap" class="form-row dn"><label class="lbl" for="googleEvent">Event workspace</label><select class="sel" id="googleEvent"></select><div class="field-help">Used only when a new delegate account needs an event membership.</div></div>
+        <div id="googleButton" class="google-button dn" aria-label="Sign in with Google"></div>
+        <div id="demoCardsWrap" class="demo-cards dn"></div>
+      </div>
+      <div id="registerPanel" class="dn" role="tabpanel" aria-labelledby="registerTab">
+        <h2 class="auth-heading">Create your delegate pass</h2>
+        <p class="auth-copy">Choose an active event. Your account and QR pass are created together.</p>
+        <form id="publicRegisterForm">
+          <div class="form-row"><label class="lbl" for="pubEvent">Event</label><select class="sel" id="pubEvent" required></select></div>
+          <div class="g2 gap2">
+            <div class="form-row"><label class="lbl" for="pubName">Full name</label><input class="inp" id="pubName" maxlength="100" autocomplete="name" required></div>
+            <div class="form-row"><label class="lbl" for="pubEmail">Email</label><input class="inp" id="pubEmail" type="email" maxlength="120" autocomplete="email" required></div>
+          </div>
+          <div class="g2 gap2">
+            <div class="form-row"><label class="lbl" for="pubCompany">Company</label><input class="inp" id="pubCompany" maxlength="120" autocomplete="organization"></div>
+            <div class="form-row"><label class="lbl" for="pubPhone">Phone</label><input class="inp" id="pubPhone" type="tel" maxlength="30" autocomplete="tel"></div>
+          </div>
+          <div class="form-row"><label class="lbl" for="pubDesignation">Designation</label><input class="inp" id="pubDesignation" maxlength="100" autocomplete="organization-title"></div>
+          <div class="form-row"><label class="lbl" for="pubPassword">Password</label><input class="inp" id="pubPassword" type="password" minlength="8" autocomplete="new-password" required><div class="field-help">Use at least 8 characters.</div></div>
+          <div id="publicRegErr" class="form-message" role="alert"></div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit">Register &amp; generate pass</button>
+        </form>
+      </div>
+      <div id="otpPanel" class="dn" role="tabpanel" aria-labelledby="otpTab">
+        <h2 class="auth-heading">Sign in with an email code</h2>
+        <p class="auth-copy">Use a one-time code instead of a password. New delegates receive an account and event pass after verification.</p>
+        <div id="otpErr" class="form-message" role="alert"></div>
+        <div id="otpRequestPanel">
+          <form id="otpRequestForm">
+            <div class="form-row"><label class="lbl" for="otpEvent">Event workspace</label><select class="sel" id="otpEvent" required></select></div>
+            <div class="form-row"><label class="lbl" for="otpEmail">Email address</label><input class="inp" id="otpEmail" type="email" maxlength="120" autocomplete="email" required></div>
+            <div class="g2 gap2">
+              <div class="form-row"><label class="lbl" for="otpName">Full name <span class="optional">(new delegates)</span></label><input class="inp" id="otpName" maxlength="100" autocomplete="name"></div>
+              <div class="form-row"><label class="lbl" for="otpCompany">Company</label><input class="inp" id="otpCompany" maxlength="120" autocomplete="organization"></div>
+            </div>
+            <div class="g2 gap2">
+              <div class="form-row"><label class="lbl" for="otpPhone">Phone</label><input class="inp" id="otpPhone" type="tel" maxlength="30" autocomplete="tel"></div>
+              <div class="form-row"><label class="lbl" for="otpDesignation">Designation</label><input class="inp" id="otpDesignation" maxlength="100" autocomplete="organization-title"></div>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg" id="otpRequestBtn" type="submit">Send one-time code</button>
+          </form>
+        </div>
+        <div id="otpVerifyPanel" class="dn">
+          <form id="otpVerifyForm">
+            <div class="form-row"><label class="lbl" for="otpCode">Six-digit code</label><input class="inp otp-code-input" id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required><div class="field-help">The code is generated by the server and expires shortly. It is never displayed in the browser.</div></div>
+            <button class="btn btn-primary btn-block btn-lg" id="otpVerifyBtn" type="submit">Verify &amp; sign in</button>
+            <div class="otp-actions"><button class="btn btn-ghost" id="otpResendBtn" type="button">Resend code</button><button class="btn btn-ghost" id="otpEditBtn" type="button">Change email</button></div>
+          </form>
+        </div>
+      </div>
+      <div class="integration-status" id="integrationStatus" aria-label="Optional integration status"><div class="integration-item off"><strong>Optional integrations</strong><span>Checking configuration…</span></div></div>
+    </section>
+  </div>
+</div>
+
+<div id="app" class="dn">
+  <div id="sideBackdrop"></div>
+  <aside id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">EI</div>
+      <div><div class="brand-name">EventIntel</div><div class="brand-sub">Event Intelligence</div></div>
+    </div>
+    <nav class="sidebar-nav" id="sideNav" aria-label="Main navigation"></nav>
+    <div class="sidebar-footer">
+      <div class="user-avatar" id="uInitials">?</div>
+      <div class="user-info"><div class="user-name" id="uName">—</div><div class="user-role" id="uRole">—</div></div>
+      <button class="btn-logout" id="logoutBtn" type="button" title="Sign out" aria-label="Sign out">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </aside>
+  <div id="main">
+    <header id="topbar">
+      <div class="topbar-left">
+        <button class="btn-menu" id="menuBtn" type="button" aria-label="Open navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="topbar-title" id="topTitle">Dashboard</span>
+      </div>
+      <div class="topbar-right">
+        <label class="workspace-control"><span class="sr-only">Active workspace</span><select class="sel" id="workspaceSelect"></select></label>
+        <span class="sync-status" id="syncStatus">Connecting</span>
+        <span class="role-pill" id="topRolePill">Organizer</span>
+        <button class="btn btn-ghost btn-sm" id="accountBtn" type="button">Account</button>
+      </div>
+    </header>
+    <main id="content">
+      <section class="page" id="p-dash">
+        <div class="page-header">
+          <div><div class="page-title">Organizer Command Center</div><div class="page-sub">Attendance, engagement heatmap and event ROI for the selected workspace.</div></div>
+          <button class="btn btn-ghost btn-sm" id="refreshDashBtn" type="button">Refresh live data</button>
+        </div>
+        <div class="g5 mb3">
+          <div class="kpi"><div class="kpi-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></div><div><div class="kpi-value" id="kTotal">0</div><div class="kpi-label">Delegates attended</div><div class="kpi-badge live">LIVE</div></div></div>
+          <div class="kpi"><div class="kpi-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="kpi-value" id="kReg">0</div><div class="kpi-label">Registered delegates</div></div></div>
+          <div class="kpi"><div class="kpi-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div><div class="kpi-value" id="kAttRate">0%</div><div class="kpi-label">Attendance rate</div></div></div>
+          <div class="kpi"><div class="kpi-icon amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><div><div class="kpi-value" id="kLeads">0</div><div class="kpi-label">Qualified leads</div><div class="kpi-badge live">LIVE</div></div></div>
+          <div class="kpi"><div class="kpi-icon red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div><div><div class="kpi-value" id="kConnections">0</div><div class="kpi-label">Connections</div></div></div>
+        </div>
+        <div class="g2 mb3">
+          <div class="card"><div class="flex justify-between align-center mb2"><div><div class="card-title">Session Attendance</div><div class="card-sub">Verified QR check-ins by session</div></div><span class="live-label">LIVE</span></div><canvas id="attChart" height="200"></canvas></div>
+          <div class="card flush-card"><div class="card-head"><div><div class="card-title">Live Entry Stream</div><div class="card-sub">Latest verified session entries</div></div><span class="live-label">LIVE</span></div><div class="flow-feed" id="flowFeed"><div class="empty-state">Waiting for check-in scans.</div></div></div>
+        </div>
+        <div class="card mb3">
+          <div class="flex justify-between align-center mb2 flex-wrap gap2">
+            <div><div class="card-title">Session Attendance &amp; Engagement Heatmap</div><div class="card-sub">Real-time database intensity across session occupancy, attendance rate and engagement score</div></div>
+            <div class="heatmap-legend">
+              <span class="hm-leg low">Low (0–25%)</span>
+              <span class="hm-leg mid">Moderate (26–60%)</span>
+              <span class="hm-leg high">High (61–100%)</span>
+            </div>
+          </div>
+          <div class="g2 gap3 align-center">
+            <div><canvas id="heatmapChart" height="210"></canvas></div>
+            <div id="heatmapMatrix" class="heatmap-matrix"><div class="empty-state">Loading session heatmap…</div></div>
+          </div>
+        </div>
+        <div class="g3 mt3">
+          <div class="card"><div class="card-title mb2">Event Financial Position</div><div class="roi-row mb2"><span>Revenue</span><strong id="dashRevenue">—</strong></div><div class="roi-row mb2"><span>Total cost</span><strong id="dashCost">—</strong></div><div class="roi-row"><span>Event ROI</span><strong class="text-success" id="dashRoi">—</strong></div></div>
+          <div class="card"><div class="card-title mb2">Engagement Totals</div><div class="roi-row mb2"><span>Session check-ins</span><strong id="dashSessionCheckins">0</strong></div><div class="roi-row mb2"><span>Poll votes</span><strong id="dashVotes">0</strong></div><div class="roi-row"><span>Sponsor investment</span><strong id="dashSponsorInvestment">—</strong></div></div>
+          <div class="card"><div class="card-title mb2">Workspace Details</div><div class="detail-list" id="dashEventDetails"></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="p-events">
+        <div class="page-header"><div><div class="page-title">Event Workspaces</div><div class="page-sub">Create events, switch workspaces and manage role-based access.</div></div><button class="btn btn-primary btn-sm" id="newEventBtn" type="button">Create event</button></div>
+        <div id="eventListWrap" class="g3 mb3"></div>
+        <div id="eventFormCard" class="card dn mb3"><div class="card-title mb2" id="eventFormTitle">Create event workspace</div><form id="eventForm"><input type="hidden" id="evId"><div class="g2 mb2"><div><label class="lbl" for="evName">Event name</label><input class="inp" id="evName" maxlength="150" required></div><div><label class="lbl" for="evDate">Event date</label><input class="inp" id="evDate" type="date" required></div></div><div class="g2 mb2"><div><label class="lbl" for="evVenue">Venue</label><input class="inp" id="evVenue" maxlength="150"></div><div><label class="lbl" for="evStatus">Status</label><select class="sel" id="evStatus"><option value="active">Active</option><option value="draft">Draft</option><option value="completed">Completed</option></select></div></div><div class="form-row"><label class="lbl" for="evDescription">Description</label><textarea class="txa" id="evDescription" maxlength="2000" rows="2"></textarea></div><div class="g2 mb2"><div><label class="lbl" for="evRev">Budgeted revenue (PKR)</label><input class="inp" id="evRev" type="number" min="0" step="0.01" value="2500000"></div><div><label class="lbl" for="evCost">Total event cost (PKR)</label><input class="inp" id="evCost" type="number" min="0" step="0.01" value="1200000"></div></div><div class="flex gap1"><button class="btn btn-primary" type="submit">Save workspace</button><button class="btn btn-ghost" id="cancelEventBtn" type="button">Cancel</button><button class="btn btn-danger" id="deleteEventBtn" type="button">Delete workspace</button></div></form></div>
+        <div class="card"><div class="flex justify-between align-center mb2"><div><div class="card-title">Workspace Team</div><div class="card-sub" id="teamEventName">Select an event workspace.</div></div><button class="btn btn-ghost btn-sm" id="refreshTeamBtn" type="button">Refresh</button></div><form id="memberForm" class="g4 gap2 mb3"><div><label class="lbl" for="memberName">Name</label><input class="inp" id="memberName" maxlength="100"></div><div><label class="lbl" for="memberEmail">Email</label><input class="inp" id="memberEmail" type="email" maxlength="120" required></div><div><label class="lbl" for="memberRole">Role</label><select class="sel" id="memberRole"><option value="sponsor">Sponsor</option><option value="speaker">Speaker</option><option value="delegate">Delegate</option></select></div><div class="align-end"><button class="btn btn-primary btn-block" type="submit">Add member</button></div></form><div id="memberCredential" class="credential-box dn mb3"></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Member</th><th>Email</th><th>Role</th><th>Company</th><th>Status</th></tr></thead><tbody id="memberTbody"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="p-register">
+        <div class="page-header"><div><div class="page-title">Delegate Registration &amp; QR Pass</div><div class="page-sub">Create a delegate account, membership and scannable pass for this workspace.</div></div></div>
+        <div class="g2"><div class="card"><div class="card-title mb2">Delegate information</div><form id="regForm"><div class="form-row"><label class="lbl" for="rName">Full name</label><input class="inp" id="rName" maxlength="100" required></div><div class="form-row"><label class="lbl" for="rEmail">Email</label><input class="inp" id="rEmail" type="email" maxlength="120" required></div><div class="g2 gap2"><div class="form-row"><label class="lbl" for="rCompany">Company</label><input class="inp" id="rCompany" maxlength="120"></div><div class="form-row"><label class="lbl" for="rPhone">Phone</label><input class="inp" id="rPhone" type="tel" maxlength="30"></div></div><div class="form-row"><label class="lbl" for="rDesig">Designation</label><input class="inp" id="rDesig" maxlength="100"></div><button class="btn btn-primary btn-block" type="submit">Generate pass &amp; register delegate</button></form></div><div><div id="regPlaceholder" class="card empty-state">QR badge preview</div><div id="regPassWrap" class="dn"><div class="pass-card mb2"><div class="pass-event" id="pcEvent"></div><div class="pass-name" id="pcName">—</div><div class="pass-company" id="pcCompany"></div><div class="pass-qr"><div id="pcQR"></div></div><div class="pass-code" id="pcCode"></div></div><button class="btn btn-outline btn-block" id="downloadPassBtn" type="button">Download PDF badge</button><div id="regCredential" class="credential-box dn mt2"></div></div></div></div>
+      </section>
+
+      <section class="page" id="p-delegates">
+        <div class="page-header">
+          <div><div class="page-title">Registered Delegates</div><div class="page-sub">Directory, pass codes and EmailJS confirmation/reminder delivery for this event.</div></div>
+          <div class="page-actions">
+            <button class="btn btn-outline btn-sm" id="sendAllRemindersBtn" type="button">Send all reminders</button>
+            <button class="btn btn-ghost btn-sm" id="exportDelBtn" type="button">Export CSV</button>
+            <button class="btn btn-primary btn-sm" id="goRegisterBtn" type="button">Register delegate</button>
+          </div>
+        </div>
+        <div class="tbl-wrap mb3"><table class="tbl"><thead><tr><th>Delegate</th><th>Company</th><th>Phone</th><th>Designation</th><th>Pass code</th><th>Registered</th><th>Reminder</th></tr></thead><tbody id="delTbody"></tbody></table></div>
+        <div class="card">
+          <div class="flex justify-between align-center mb2">
+            <div><div class="card-title">Email Delivery Audit Log</div><div class="card-sub">Verified EmailJS confirmation and reminder delivery records</div></div>
+            <button class="btn btn-ghost btn-sm" id="refreshEmailLogsBtn" type="button">Refresh logs</button>
+          </div>
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Type</th><th>Recipient</th><th>Status</th><th>Timestamp</th></tr></thead><tbody id="emailLogsTbody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" id="p-checkin">
+        <div class="page-header"><div><div class="page-title">Session QR Check-in</div><div class="page-sub">Scan a delegate pass or enter its code manually. Capacity and duplicate checks run on the server.</div></div><span class="cam-status off" id="camStatus">Camera off</span></div>
+        <div class="g2"><div><div class="card mb2"><label class="lbl mb1" for="scanSess">Session</label><select class="sel" id="scanSess"></select></div><div class="scanner-box mb2" id="reader-checkin"><div class="scanner-idle"><div class="scanner-symbol">QR</div><p>Scanner ready</p><p class="field-help">Start the camera or use manual entry below.</p></div></div><div class="flex gap1 mb2"><button class="btn btn-success" id="camOn" type="button">Start camera</button><button class="btn btn-ghost" id="camOff" type="button">Stop camera</button></div><div class="card"><div class="card-title mb2">Manual pass code</div><form id="manualForm" class="inp-group"><input class="inp" id="manualCode" placeholder="e.g. DDEMO0001" required><button class="btn btn-primary" type="submit">Verify &amp; check in</button></form><div id="scanMsg" class="form-message mt2" role="status"></div></div></div><div class="card flush-card"><div class="card-head"><div class="card-title">Terminal Scan Log</div><span class="live-label">LIVE</span></div><div class="scan-log" id="scanLog"><div class="empty-state">No scans in this session yet.</div></div></div></div>
+      </section>
+
+      <section class="page" id="p-leads">
+        <div class="page-header"><div><div class="page-title">Sponsor Lead Capture</div><div class="page-sub">Scan attendee badges at your booth and record qualified corporate leads.</div></div><button class="btn btn-outline btn-sm" id="goSponsorRoiBtn" type="button">Sponsor ROI report</button></div>
+        <div class="g2"><div><div class="scanner-box mb2" id="reader-lead"><div class="scanner-idle"><div class="scanner-symbol">CRM</div><p>Booth scanner ready</p><p class="field-help">Start the camera or use manual entry below.</p></div></div><div class="flex gap1 mb2"><button class="btn btn-success" id="leadCamOn" type="button">Start camera</button><button class="btn btn-ghost" id="leadCamOff" type="button">Stop camera</button></div><div class="card"><div class="card-title mb2">Manual lead entry</div><form id="leadManualForm" class="inp-group mb2"><input class="inp" id="leadCode" placeholder="Delegate pass code" required><button class="btn btn-primary" type="submit">Capture lead</button></form><div class="form-row"><label class="lbl" for="leadNotes">Interaction notes</label><textarea class="txa" id="leadNotes" maxlength="2000" rows="3" placeholder="Interest, follow-up action and timing"></textarea></div><div id="leadMsg" class="form-message" role="status"></div></div></div><div class="card text-center"><div class="scanner-symbol mb3">ROI</div><div class="page-title">Sponsor Booth Active</div><div class="card-sub mb3">Every valid scan links the delegate profile to your event-specific lead export.</div><div class="roi-row mb2"><span>Leads captured</span><strong class="roi-val" id="kLeads2">0</strong></div><div class="roi-row mb2"><span>Pipeline value</span><strong class="roi-val green" id="leadPipeline">—</strong></div><button class="btn btn-outline btn-block" id="goMyLeadsBtn" type="button">View captured leads</button></div></div>
+      </section>
+
+      <section class="page" id="p-myLeads"><div class="page-header"><div><div class="page-title">Qualified Leads Directory</div><div class="page-sub">Contact details and booth interaction notes for this workspace.</div></div><button class="btn btn-ghost btn-sm" id="exportLeadsBtn" type="button">Export leads CSV</button></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Lead</th><th>Company / designation</th><th>Phone</th><th>Notes</th><th>Sponsor</th><th>Captured</th></tr></thead><tbody id="leadsTbody"></tbody></table></div></section>
+
+      <section class="page" id="p-schedule">
+        <div class="page-header"><div><div class="page-title">Conference Schedule</div><div class="page-sub">Sessions, speakers, rooms, live capacity and assigned attendance.</div></div><div class="page-actions" id="schedActions"><button class="btn btn-primary btn-sm" id="newSessionBtn" type="button">Add session</button></div></div>
+        <div id="sessionFormCard" class="card dn mb3"><div class="card-title mb2" id="sessionFormTitle">Add conference session</div><form id="sessionForm"><input type="hidden" id="sId"><div class="g2 mb2"><div><label class="lbl" for="sTitle">Session title</label><input class="inp" id="sTitle" maxlength="150" required></div><div><label class="lbl" for="sSpeaker">Speaker name</label><input class="inp" id="sSpeaker" maxlength="120"></div></div><div class="g4 gap2 mb2"><div><label class="lbl" for="sSpeakerId">Assigned speaker account</label><select class="sel" id="sSpeakerId"><option value="">No account assignment</option></select></div><div><label class="lbl" for="sStart">Start time</label><input class="inp" id="sStart" type="time" required></div><div><label class="lbl" for="sEnd">End time</label><input class="inp" id="sEnd" type="time" required></div><div><label class="lbl" for="sCap">Capacity</label><input class="inp" id="sCap" type="number" min="1" max="100000" value="150" required></div></div><div class="g2 mb2"><div><label class="lbl" for="sRoom">Room / hall</label><input class="inp" id="sRoom" maxlength="80"></div><div><label class="lbl" for="sTrack">Track</label><input class="inp" id="sTrack" maxlength="80"></div></div><div class="form-row"><label class="lbl" for="sDescription">Session description</label><textarea class="txa" id="sDescription" maxlength="5000" rows="3" placeholder="Agenda, learning outcomes or session overview"></textarea></div><div class="flex gap1"><button class="btn btn-primary" type="submit">Save session</button><button class="btn btn-ghost" id="cancelSessionBtn" type="button">Cancel</button><button class="btn btn-danger" id="deleteSessionBtn" type="button">Delete session</button></div></form></div>
+        <div class="card mb3"><div id="calendar"></div></div><div class="card"><div class="card-title mb2">Session Directory</div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Session</th><th>Time</th><th>Speaker</th><th>Room</th><th>Attendance</th><th>Actions</th></tr></thead><tbody id="sessionTbody"></tbody></table></div></div><div id="sessionAttendanceCard" class="card dn mt3"><div class="flex justify-between align-center mb2"><div class="card-title" id="sessionAttendanceTitle">Session attendance</div><button class="btn btn-ghost btn-sm" id="closeAttendanceBtn" type="button">Close</button></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Delegate</th><th>Company</th><th>Pass code</th><th>Checked in</th></tr></thead><tbody id="sessionAttendanceTbody"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="p-poll">
+        <div class="page-header"><div><div class="page-title">Live Audience Poll</div><div class="page-sub">One vote per account, server-validated options and real-time synchronized results.</div></div><span class="live-label">LIVE</span></div>
+        <div id="pollAdminCard" class="card dn mb3"><div class="card-title mb2">Poll management</div><form id="pollForm"><div class="form-row"><label class="lbl" for="pollQuestion">Question</label><input class="inp" id="pollQuestion" maxlength="255" required></div><div class="g3 gap2"><div><label class="lbl" for="pollOpt1">Option 1</label><input class="inp poll-option-input" id="pollOpt1" maxlength="150" required></div><div><label class="lbl" for="pollOpt2">Option 2</label><input class="inp poll-option-input" id="pollOpt2" maxlength="150" required></div><div><label class="lbl" for="pollOpt3">Option 3</label><input class="inp poll-option-input" id="pollOpt3" maxlength="150"></div></div><div class="g3 gap2 mt2"><div><label class="lbl" for="pollOpt4">Option 4</label><input class="inp poll-option-input" id="pollOpt4" maxlength="150"></div><div><label class="lbl" for="pollOpt5">Option 5</label><input class="inp poll-option-input" id="pollOpt5" maxlength="150"></div><div><label class="lbl" for="pollOpt6">Option 6</label><input class="inp poll-option-input" id="pollOpt6" maxlength="150"></div></div><button class="btn btn-primary mt3" type="submit">Publish live poll</button></form></div>
+        <div class="g2"><div class="card"><div class="flex justify-between align-center mb2"><div class="card-title" id="pollQ">Loading poll…</div><span class="status-pill" id="pollStatus">—</span></div><div class="card-sub mb3" id="pollHint">Results refresh automatically.</div><div id="pollOpts" class="poll-options"></div><div id="pollManageActions" class="flex gap1 mt3 dn"><button class="btn btn-danger btn-sm" id="togglePollBtn" type="button">Close poll</button></div></div><div class="card"><div class="card-title mb2">Live Result Visualization</div><div class="card-sub mb2" id="pollTotal">0 votes</div><canvas id="pollChart" height="230"></canvas></div></div>
+      </section>
+
+      <section class="page" id="p-networking">
+        <div class="page-header">
+          <div><div class="page-title">Networking Hub</div><div class="page-sub">Discover authorized event participants, send invitations and sync connections in real time.</div></div>
+          <button class="btn btn-ghost btn-sm" id="refreshNetworkBtn" type="button">Refresh</button>
+        </div>
+        <div id="incomingRequestsCard" class="card dn mb3">
+          <div class="card-title mb2">Incoming Invitations</div>
+          <div id="incomingRequests" class="g3"></div>
+        </div>
+        <div class="card">
+          <div class="flex justify-between align-center mb2 flex-wrap gap2">
+            <div><div class="card-title">Event Participants</div><div class="card-sub" id="networkSummary">Connections are limited to active members of this workspace.</div></div>
+            <div class="flex gap1 flex-wrap" id="networkFilters">
+              <button type="button" class="btn btn-primary btn-sm" data-net-filter="all">All</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-net-filter="connected">Connected</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-net-filter="pending">Pending</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-net-filter="discover">Discover</button>
+            </div>
+          </div>
+          <div class="g2 gap2 mb3">
+            <div><label class="lbl" for="networkSearch">Search participants</label><input class="inp" id="networkSearch" placeholder="Search by name, company or role…"></div>
+            <div><label class="lbl" for="networkNote">Invitation note</label><input class="inp" id="networkNote" maxlength="255" value="Let's connect at the event."></div>
+          </div>
+          <div id="networkingList" class="g3"></div>
+        </div>
+      </section>
+
+      <section class="page" id="p-myPass"><div class="page-header"><div><div class="page-title">Delegate Digital Pass</div><div class="page-sub">Your event-scoped QR pass and verified session attendance.</div></div></div><div class="g2 pass-layout"><div><div class="pass-card mb2"><div class="pass-event" id="mpEvent"></div><div class="pass-name" id="mpName">Loading…</div><div class="pass-company" id="mpCompany"></div><div class="card-sub mb2" id="mpDesig"></div><div class="pass-qr"><div id="mpQR"></div></div><div class="pass-code" id="mpCode"></div></div><button class="btn btn-primary btn-block" id="downloadMyPass" type="button">Download digital pass (PDF)</button></div><div><div class="card mb2"><div class="card-title mb2">Pass verification</div><ul class="instruction-list"><li>Present the QR code at session entrances.</li><li>Allow booth sponsors to scan it for contact exchange.</li><li>Keep the downloaded PDF available offline.</li></ul></div><div class="card"><div class="card-title mb2">My attended sessions</div><div id="myAttendedList" class="card-sub">No checked-in sessions yet.</div></div></div></div></section>
+
+      <section class="page" id="p-roi"><div class="page-header"><div><div class="page-title" id="roiTitle">Sponsor Value &amp; Event ROI</div><div class="page-sub" id="roiSubtitle">Pipeline value, cost per lead and downloadable performance reports.</div></div></div><div class="g2"><div><div id="sponsorPackageCard" class="card mb3"><div class="card-title mb2">Sponsor Package Assumptions</div><form id="sponsorPackageForm"><div class="form-row"><label class="lbl" for="packageName">Package name</label><input class="inp" id="packageName" maxlength="120" required></div><div class="g2 gap2"><div class="form-row"><label class="lbl" for="packageInvestment">Investment (PKR)</label><input class="inp" id="packageInvestment" type="number" min="0" step="0.01" required></div><div class="form-row"><label class="lbl" for="packageLeadValue">Value per qualified lead (PKR)</label><input class="inp" id="packageLeadValue" type="number" min="0" step="0.01" required></div></div><button class="btn btn-primary" type="submit">Save package assumptions</button></form></div><div class="card"><div class="card-title mb2" id="reportFormulaTitle">Sponsor ROI Model</div><p class="card-sub" id="reportFormula">Sponsor ROI = (lead pipeline value - sponsorship investment) / sponsorship investment.</p><button class="btn btn-primary btn-block mt3" id="roiBtn" type="button">Generate &amp; download report</button></div></div><div><div id="roiPlaceholder" class="card empty-state">Generate a report to preview event and sponsor metrics.</div><div id="roiPreview" class="card dn"><div class="card-title mb2">Financial &amp; Engagement Summary</div><div class="roi-row mb2"><span id="prROILabel">Estimated sponsor ROI</span><strong class="roi-val green" id="prROI">—</strong></div><div class="roi-row mb2"><span id="prCPLLabel">Cost per lead (PKR)</span><strong class="roi-val" id="prCPL">—</strong></div><div class="roi-row mb2"><span>Attendance rate</span><strong class="roi-val" id="prAtt">—</strong></div><div class="roi-row mb2"><span>Qualified leads captured</span><strong class="roi-val" id="prLeads">—</strong></div><div class="roi-row"><span>Delegates registered</span><strong class="roi-val" id="prReg">—</strong></div><div id="organizerRoiDetails" class="dn mt3"><div class="roi-row mb2"><span>Event revenue</span><strong id="prRevenue">—</strong></div><div class="roi-row"><span>Event cost</span><strong id="prEventCost">—</strong></div></div></div></div></div></section>
+
+      <section class="page" id="p-account"><div class="page-header"><div><div class="page-title">Account Security</div><div class="page-sub">Set or change your password and rotate your active session token.</div></div></div><div class="card" style="max-width:560px"><div id="passwordlessNotice" class="form-message info dn mb3">This account has no password. Set one below to also enable password sign-in.</div><form id="passwordForm"><div class="form-row" id="currentPasswordRow"><label class="lbl" for="currentPassword">Current password</label><input class="inp" id="currentPassword" type="password" autocomplete="current-password" required></div><div class="form-row"><label class="lbl" for="newPassword">New password</label><input class="inp" id="newPassword" type="password" minlength="8" autocomplete="new-password" required><div class="field-help">At least 8 characters.</div></div><div class="form-row"><label class="lbl" for="confirmPassword">Confirm new password</label><input class="inp" id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><div id="passwordMsg" class="form-message" role="status"></div><button class="btn btn-primary" type="submit">Update password</button></form></div></section>
+    </main>
+  </div>
+</div>
+<div class="modal fade" id="sessionDetailsModal" tabindex="-1" aria-labelledby="sessionDetailsModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div><div class="modal-eyebrow">Conference session</div><h2 class="modal-title" id="sessionDetailsModalTitle">Session Details</h2></div>
+        <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close session details"></button>
+      </div>
+      <div class="modal-body">
+        <div class="session-loading" id="sessionDetailsLoading" role="status" aria-live="polite">
+          <div class="session-spinner" aria-hidden="true"></div>
+          <div><strong>Loading session details</strong><span>Fetching the latest session, speaker and attendance information…</span></div>
+        </div>
+        <div class="form-message error dn" id="sessionDetailsError" role="alert">
+          <div id="sessionDetailsErrorText"></div>
+          <button class="btn btn-ghost btn-sm mt2" id="sessionDetailsRetry" type="button">Try again</button>
+        </div>
+        <div id="sessionDetailsContent" class="dn">
+          <div class="session-detail-heading">
+            <div><h3 id="sdTitle"></h3><div class="session-detail-meta"><span id="sdTrack"></span><span id="sdEvent"></span></div></div>
+          </div>
+          <p class="session-detail-description" id="sdDescription"></p>
+          <div class="session-info-grid">
+            <div class="session-info-item"><span>Date</span><strong id="sdDate">—</strong></div>
+            <div class="session-info-item"><span>Start time</span><strong id="sdStart">—</strong></div>
+            <div class="session-info-item"><span>End time</span><strong id="sdEnd">—</strong></div>
+            <div class="session-info-item"><span>Room / hall</span><strong id="sdRoom">—</strong></div>
+            <div class="session-info-item"><span>Capacity</span><strong id="sdCapacity">—</strong></div>
+          </div>
+          <div class="session-detail-section">
+            <div class="card-title mb2">Assigned speaker</div>
+            <div class="session-speaker-card">
+              <div class="chip-avatar" id="sdSpeakerAvatar">—</div>
+              <div class="session-speaker-copy">
+                <div class="chip-name" id="sdSpeakerName">—</div>
+                <div class="chip-sub" id="sdSpeakerMeta"></div>
+                <div class="card-sub dn" id="sdSpeakerContact"></div>
+                <p class="card-sub dn" id="sdSpeakerBio"></p>
+              </div>
+            </div>
+          </div>
+          <div class="session-detail-section">
+            <div class="flex justify-between align-center gap2 mb2"><div class="card-title">Attendance overview</div><span class="status-pill live">Database live</span></div>
+            <div class="session-attendance-grid">
+              <div class="session-attendance-item" title="All delegates registered for this event"><span>Registered attendees</span><strong id="sdRegistered">0</strong></div>
+              <div class="session-attendance-item"><span>Actual check-ins</span><strong id="sdCheckins">0</strong></div>
+              <div class="session-attendance-item"><span>Attendance rate</span><strong id="sdAttendanceRate">0%</strong></div>
+              <div class="session-attendance-item"><span>Remaining capacity</span><strong id="sdRemaining">0</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" type="button" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-outline dn" id="sessionDetailsAttendanceBtn" type="button">View verified attendance</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toastWrap" aria-live="polite"></div>
+<script src="assets/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="assets/js/app.js?v=20261127-saas-v4"></script>
+</body>
+</html>

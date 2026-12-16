@@ -1,0 +1,26 @@
+/**
+ * EventIntel External Integrations & Runtime Configuration
+ *
+ * Populate Firebase and EmailJS values below to enable real-time sync
+ * and email notifications. Leave values blank to use REST API fallback.
+ * Do not commit private secrets or production credentials.
+ */
+window.EVENTINTEL_CONFIG = {
+  apiBaseUrl: '',
+  showDemoCredentials: false,
+  firebase: {
+    apiKey: '',
+    authDomain: '',
+    databaseURL: '',
+    projectId: '',
+    storageBucket: '',
+    messagingSenderId: '',
+    appId: ''
+  },
+  emailjs: {
+    publicKey: '',
+    serviceId: '',
+    templateId: '',
+    reminderTemplateId: ''
+  }
+};
